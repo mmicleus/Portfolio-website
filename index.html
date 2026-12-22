@@ -23,9 +23,8 @@
   <header class="bar">
     <a class="bar-name" href="#top">Your Name</a>
     <nav aria-label="Main">
+      <a href="#about">About me</a>
       <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#history">History</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="toggle" id="theme-toggle" type="button" aria-label="Switch theme">
@@ -44,6 +43,70 @@
           <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
+      <a class="scroll-down" href="#about" aria-label="Scroll down to about me">
+        <svg viewBox="0 0 11 13" width="33" height="39" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v13h-1zM0 6h1v2h-1zM10 6h1v2h-1zM1 7h1v2h-1zM9 7h1v2h-1zM2 8h1v2h-1zM8 8h1v2h-1zM3 9h1v2h-1zM7 9h1v2h-1zM4 10h1v2h-1zM6 10h1v2h-1z"/></svg>
+      </a>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="about-top">
+        <!-- EDIT ME: replace images/portrait.png with your own square picture, then update the alt text -->
+        <img class="portrait" src="images/portrait.png" width="240" height="240" alt="Pixel-art portrait of a person wearing headphones">
+        <div>
+          <h2>About Me</h2>
+          <!-- EDIT ME: two or three sentences about you -->
+          <p class="intro">Write two or three sentences about yourself here: who you are, what you like building and what you're looking for next.</p>
+        </div>
+      </div>
+
+      <!-- EDIT ME: this list is a placeholder. Keep only what you know. -->
+      <h3 class="tech-title">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>
+        Technologies
+      </h3>
+      <ul class="tech">
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Node.js</li>
+        <li>Python</li>
+        <li>AWS</li>
+        <li>Docker</li>
+        <li>PostgreSQL</li>
+        <li>MongoDB</li>
+        <li>GraphQL</li>
+        <li>Next.js</li>
+        <li>TailwindCSS</li>
+        <li>Git</li>
+      </ul>
+
+      <!-- EDIT ME: placeholder entries, newest first. Replace "Year" with a real year. -->
+      <h3 class="journey-title" id="timeline">Journey</h3>
+      <ol class="journey">
+        <li>
+          <p class="year">Now</p>
+          <h4>BSc (Hons) in Computing, final year</h4>
+          <p class="place">Your college</p>
+          <p>Your final project, and what you want to do next.</p>
+        </li>
+        <li>
+          <p class="year">Year</p>
+          <h4>Job title</h4>
+          <p class="place">Company name</p>
+          <p>What you built, and what changed because of it.</p>
+        </li>
+        <li>
+          <p class="year">Year</p>
+          <h4>Wrote my first program</h4>
+          <p class="place">School, home or a club</p>
+          <p>What it did, and why you kept going.</p>
+        </li>
+        <li>
+          <p class="year">Year</p>
+          <h4>Where it started</h4>
+          <p class="place">Your home town</p>
+          <p>What you were into as a child.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="wrap" id="projects">
@@ -84,52 +147,6 @@
           </div>
         </article>
       </div>
-    </section>
-
-    <section class="wrap" id="skills">
-      <h2>Skills</h2>
-      <!-- EDIT ME: each button is one slot. data-note is shown when it's picked. -->
-      <div class="inventory box">
-        <div class="slots" role="group" aria-label="Skills, pick one for details">
-          <button type="button" data-icon="snake" data-note="Scripts, APIs and data work. Usually the first thing I reach for."><span>Python</span></button>
-          <button type="button" data-icon="braces" data-note="Typed front ends and Node services."><span>TypeScript</span></button>
-          <button type="button" data-icon="atom" data-note="Component-based interfaces with hooks and tests."><span>React</span></button>
-          <button type="button" data-icon="data" data-note="Schema design, joins and finding out why a query is slow."><span>SQL</span></button>
-          <button type="button" data-icon="branch" data-note="Small commits, readable history and pull request reviews."><span>Git</span></button>
-          <button type="button" data-icon="crate" data-note="Packaging an app so it runs the same on every machine."><span>Docker</span></button>
-          <button type="button" data-icon="prompt" data-note="Comfortable living in a shell and automating the boring parts."><span>Linux</span></button>
-          <button type="button" data-icon="bug" data-note="Unit and end-to-end tests, and a failing test before each fix."><span>Testing</span></button>
-        </div>
-        <div class="slot-detail" aria-live="polite">
-          <canvas width="8" height="8" aria-hidden="true"></canvas>
-          <div>
-            <h3></h3>
-            <p></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" id="history">
-      <h2>History</h2>
-      <!-- EDIT ME: newest first -->
-      <ol class="log box">
-        <li>
-          <p class="meta"><code>a41f9c2</code> <span class="ref">HEAD -> main</span> <span>Now</span></p>
-          <h3>BSc (Hons) in Computing, final year</h3>
-          <p>Your college. Mention your final project or the modules you liked most.</p>
-        </li>
-        <li>
-          <p class="meta"><code>7be03d8</code> <span>Year</span></p>
-          <h3>Job title, company</h3>
-          <p>One or two lines on what you built and what changed because of it.</p>
-        </li>
-        <li>
-          <p class="meta"><code>0c5e1aa</code> <span class="ref">initial commit</span> <span>Year</span></p>
-          <h3>Wrote my first program</h3>
-          <p>What it did, and why you kept going.</p>
-        </li>
-      </ol>
     </section>
 
     <section class="wrap" id="contact">

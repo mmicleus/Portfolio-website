@@ -108,51 +108,17 @@ function drawArt(onlyMoving = false) {
   }
 }
 
-/* ---------- Skill icons, 8 x 8. '#' is ink, 'o' is the accent ---------- */
+/* ---------- Theme button icons, 11 x 11 ---------- */
 
-const ICONS = {
-  snake: ['..####..', '.##o###.', '.######.', 'o.....#.', '..#####.', '.##.....', '.######.', '..#####o'],
-  braces: ['..#..#..', '.#....#.', '.#....#.', '#..oo..#', '#..oo..#', '.#....#.', '.#....#.', '..#..#..'],
-  atom: ['..####..', '.#....#.', '########', '#..oo..#', '#..oo..#', '########', '.#....#.', '..####..'],
-  data: ['.######.', '#oooooo#', '.######.', '#......#', '.######.', '#......#', '#......#', '.######.'],
-  branch: ['oo....oo', 'oo....oo', '#.....#.', '#.....#.', '#..###..', '###.....', 'oo......', 'oo......'],
-  crate: ['########', '#o#..#o#', '##.##.##', '#.#oo#.#', '#.#oo#.#', '##.##.##', '#o#..#o#', '########'],
-  prompt: ['########', '#......#', '#.o....#', '#..o...#', '#.o....#', '#...oo.#', '#......#', '########'],
-  bug: ['#..##..#', '.#o##o#.', '..####..', '########', '..#oo#..', '########', '..####..', '.#.##.#.'],
-};
 const SUN = ['.....#.....', '.#...#...#.', '..#.....#..', '....###....', '...#####...', '##.#####.##', '...#####...', '....###....', '..#.....#..', '.#...#...#.', '.....#.....'];
 const MOON = ['...........', '...###.....', '..###......', '.###.......', '.###.......', '.###.......', '.####....#.', '..########.', '...######..', '....####...', '...........'];
 
 function drawIcon(canvas, rows) {
-  const css = getComputedStyle(canvas);
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  sprite(ctx, rows, { '#': css.color, o: css.outlineColor });
+  sprite(ctx, rows, { '#': getComputedStyle(canvas).color });
 }
 
-const slots = $$('.slots button');
-const detail = $('.slot-detail');
-for (const el of slots) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 8;
-  c.setAttribute('aria-hidden', 'true');
-  el.prepend(c);
-}
-for (const slot of slots) {
-  slot.addEventListener('click', () => pickSlot(slot));
-}
-function pickSlot(slot) {
-  slots.forEach((s) => s.setAttribute('aria-pressed', String(s === slot)));
-  $('h3', detail).textContent = slot.textContent.trim();
-  $('p', detail).textContent = slot.dataset.note;
-  drawIcon($('canvas', detail), ICONS[slot.dataset.icon]);
-}
-function drawIcons() {
-  drawIcon($('canvas', toggle), isDark() ? MOON : SUN);
-  slots.forEach((s) => drawIcon($('canvas', s), ICONS[s.dataset.icon]));
-  const active = slots.find((s) => s.getAttribute('aria-pressed') === 'true');
-  if (active) drawIcon($('canvas', detail), ICONS[active.dataset.icon]);
-}
 
 /* ---------- Putting the theme into effect ---------- */
 
@@ -161,7 +127,7 @@ const toggle = $('#theme-toggle');
 function themeChanged() {
   const dark = isDark();
   toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-  drawIcons();
+  drawIcon($('canvas', toggle), dark ? MOON : SUN);
   drawArt();
 }
 
@@ -188,8 +154,9 @@ const goTo = (id) => { $('#' + id).scrollIntoView(); return `Scrolling to ${id}.
 const COMMANDS = {
   help: () => [
     'projects   list projects',
-    'skills     list skills',
-    'history    jump to history',
+    'about      jump to about me',
+    'skills     list technologies',
+    'history    jump to my timeline',
     'email      show my email address',
     'github     show my GitHub',
     'linkedin   show my LinkedIn',
@@ -199,8 +166,9 @@ const COMMANDS = {
     'There is also a cat.',
   ].join('\n'),
   projects: () => $$('.project h3').map((h) => '- ' + h.firstChild.textContent.trim()).join('\n'),
-  skills: () => slots.map((s) => s.textContent.trim()).join(', '),
-  history: () => goTo('history'),
+  skills: () => $$('.tech li').map((el) => el.textContent.trim()).join(', '),
+  about: () => goTo('about'),
+  history: () => goTo('timeline'),
   email: () => link('email'),
   github: () => link('github'),
   linkedin: () => link('linkedin'),
@@ -211,7 +179,7 @@ const COMMANDS = {
     return `Theme set to ${arg}.`;
   },
   cat: () => ' /\\_/\\\n( o.o )  meow\n > ^ <',
-  ls: () => 'projects  skills  history  contact',
+  ls: () => 'about  projects  contact',
   whoami: () => 'visitor',
   sudo: () => 'Nice try.',
 };
@@ -248,7 +216,6 @@ input.addEventListener('keydown', (e) => {
 
 /* ---------- Start ---------- */
 
-pickSlot(slots[0]);
 print('Hello. Type help to see what this can do.');
 themeChanged();
 
