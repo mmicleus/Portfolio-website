@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT ME: title and description -->
+  <title>Your Name, software engineer</title>
+  <meta name="description" content="Portfolio of Your Name, a software engineer who builds web apps and the services behind them.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2310162e' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffc64d' d='M1 2h1v1H1zM2 3h1v1H2zM1 4h1v1H1zM4 5h3v1H4z'/%3E%3C/svg%3E">
+  <!-- Applies a saved theme before first paint. With nothing saved, the browser's setting is used. -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="bar-name" href="#top">Your Name</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#history">History</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+      <canvas width="11" height="11" aria-hidden="true"></canvas>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero-text wrap">
+        <!-- EDIT ME: name and introduction -->
+        <h1>Your Name</h1>
+        <p>I'm a software engineer. I build web apps and the services behind them.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#projects">See projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects">
+      <h2>Projects</h2>
+
+      <!-- EDIT ME: these three are samples. Replace the text, add your links,
+           and delete the <span class="sample"> tag once a project is real.
+           data-art can be "bus", "chess" or "plant" (drawn in script.js),
+           or swap the <canvas> for an <img>. -->
+      <div class="projects">
+        <article class="project project-lead box">
+          <canvas data-art="bus" width="96" height="54" role="img" aria-label="Pixel art of a bus pulling up to a stop"></canvas>
+          <div class="project-text">
+            <h3>Next Bus <span class="sample">sample</span></h3>
+            <p>A live departure board for one bus stop. It polls the transit feed, corrects for late buses and keeps working when the connection drops.</p>
+            <p class="stack"><span>stack</span> = [<b>"TypeScript"</b>, <b>"React"</b>, <b>"Node"</b>]</p>
+            <p class="links"><a href="https://github.com/your-username">Source code</a></p>
+          </div>
+        </article>
+
+        <article class="project box">
+          <canvas data-art="chess" width="96" height="54" role="img" aria-label="Pixel art of a chess board mid-game"></canvas>
+          <div class="project-text">
+            <h3>Rook <span class="sample">sample</span></h3>
+            <p>A small chess engine that searches ahead with alpha-beta pruning and explains why it picked each move.</p>
+            <p class="stack"><span>stack</span> = [<b>"Python"</b>, <b>"NumPy"</b>]</p>
+            <p class="links"><a href="https://github.com/your-username">Source code</a></p>
+          </div>
+        </article>
+
+        <article class="project box">
+          <canvas data-art="plant" width="96" height="54" role="img" aria-label="Pixel art of a potted plant beside a moisture graph"></canvas>
+          <div class="project-text">
+            <h3>Sprout <span class="sample">sample</span></h3>
+            <p>Soil sensors that log to a database and send a message when a plant needs water.</p>
+            <p class="stack"><span>stack</span> = [<b>"Python"</b>, <b>"PostgreSQL"</b>, <b>"Docker"</b>]</p>
+            <p class="links"><a href="https://github.com/your-username">Source code</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <h2>Skills</h2>
+      <!-- EDIT ME: each button is one slot. data-note is shown when it's picked. -->
+      <div class="inventory box">
+        <div class="slots" role="group" aria-label="Skills, pick one for details">
+          <button type="button" data-icon="snake" data-note="Scripts, APIs and data work. Usually the first thing I reach for."><span>Python</span></button>
+          <button type="button" data-icon="braces" data-note="Typed front ends and Node services."><span>TypeScript</span></button>
+          <button type="button" data-icon="atom" data-note="Component-based interfaces with hooks and tests."><span>React</span></button>
+          <button type="button" data-icon="data" data-note="Schema design, joins and finding out why a query is slow."><span>SQL</span></button>
+          <button type="button" data-icon="branch" data-note="Small commits, readable history and pull request reviews."><span>Git</span></button>
+          <button type="button" data-icon="crate" data-note="Packaging an app so it runs the same on every machine."><span>Docker</span></button>
+          <button type="button" data-icon="prompt" data-note="Comfortable living in a shell and automating the boring parts."><span>Linux</span></button>
+          <button type="button" data-icon="bug" data-note="Unit and end-to-end tests, and a failing test before each fix."><span>Testing</span></button>
+        </div>
+        <div class="slot-detail" aria-live="polite">
+          <canvas width="8" height="8" aria-hidden="true"></canvas>
+          <div>
+            <h3></h3>
+            <p></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="history">
+      <h2>History</h2>
+      <!-- EDIT ME: newest first -->
+      <ol class="log">
+        <li>
+          <p class="meta"><code>a41f9c2</code> <span class="ref">HEAD -> main</span> <span>Now</span></p>
+          <h3>BSc (Hons) in Computing, final year</h3>
+          <p>Your college. Mention your final project or the modules you liked most.</p>
+        </li>
+        <li>
+          <p class="meta"><code>7be03d8</code> <span>Year</span></p>
+          <h3>Job title, company</h3>
+          <p>One or two lines on what you built and what changed because of it.</p>
+        </li>
+        <li>
+          <p class="meta"><code>0c5e1aa</code> <span class="ref">initial commit</span> <span>Year</span></p>
+          <h3>Wrote my first program</h3>
+          <p>What it did, and why you kept going.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <div>
+          <p>Email is the quickest way to reach me. Or try the terminal, which knows a few commands.</p>
+          <!-- EDIT ME: your links. The terminal reads them from here. -->
+          <ul class="contact-links">
+            <li><a id="link-email" href="mailto:you@example.com">you@example.com</a></li>
+            <li><a id="link-github" href="https://github.com/your-username">GitHub</a></li>
+            <li><a id="link-linkedin" href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="terminal box" id="terminal">
+          <div class="term-out" role="log" aria-label="Terminal output" tabindex="0"></div>
+          <form autocomplete="off">
+            <label for="cmd">visitor:~$</label>
+            <input id="cmd" type="text" spellcheck="false" autocapitalize="off" placeholder="help">
+            <button type="submit">Run</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Drawn one square at a time.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
