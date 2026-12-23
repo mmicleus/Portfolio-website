@@ -39,7 +39,7 @@ function painter(ctx) {
   };
 }
 
-/* ---------- Project art, 96 x 54 ---------- */
+/* ---------- Project art, 96 x 54 (editor is 96 x 60) ---------- */
 
 const ART = {
   bus(p, n, f) {
@@ -100,11 +100,31 @@ const ART = {
 };
 
 let frame = 60; // the bus starts parked at its stop
+ART.editor = (p, n) => {
+  p(n ? '#1f2c4f' : '#8cc4d8', 0, 0, 96, 60);
+  p('#0b1024', 12, 9, 72, 42); p('#16203f', 13, 14, 70, 36); p('#2c3350', 13, 10, 70, 4);
+  p('#d9573f', 15, 11, 2, 2); p('#ffc64d', 19, 11, 2, 2); p('#8fdba8', 23, 11, 2, 2);
+  p('#0f1730', 13, 14, 14, 36);
+  for (let y = 17; y < 38; y += 4) p('#4c5c94', 15, y, y % 3 ? 9 : 6, 1);
+  [[0, '#f08a6c', 9, '#e8edf8', 16], [3, '#8ec7f0', 12, '#8fdba8', 14], [6, '#ffc64d', 8, '#e8edf8', 20], [6, '#8fdba8', 18, '#f08a6c', 6],
+    [3, '#e8edf8', 10, '#8ec7f0', 12], [3, '#ffc64d', 14, '#8fdba8', 10], [0, '#f08a6c', 5, '#e8edf8', 3]]
+    .forEach(([x, a, w, b, v], i) => { p(a, 31 + x, 18 + i * 4, w); p(b, 33 + x + w, 18 + i * 4, v); });
+};
+
 const artCanvases = $$('canvas[data-art]');
 function drawArt(onlyMoving = false) {
   for (const c of artCanvases) {
     if (onlyMoving && c.dataset.art !== 'bus') continue;
-    ART[c.dataset.art]?.(painter(c.getContext('2d')), isDark(), reducedMotion.matches ? 60 : frame);
+    const ctx = c.getContext('2d');
+    const short = c.dataset.art !== 'editor'; // drawn 54 tall, so stretch the edge rows to fill 60
+    ctx.imageSmoothingEnabled = false;
+    ctx.setTransform(1, 0, 0, 1, 0, short ? 3 : 0);
+    ART[c.dataset.art]?.(painter(ctx), isDark(), reducedMotion.matches ? 60 : frame);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (short) {
+      ctx.drawImage(c, 0, 3, 96, 1, 0, 0, 96, 3);
+      ctx.drawImage(c, 0, 56, 96, 1, 0, 57, 96, 3);
+    }
   }
 }
 
@@ -138,6 +158,93 @@ addEventListener('storage', (e) => { // keep other open tabs in step
   if (e.newValue === 'light' || e.newValue === 'dark') root.dataset.theme = e.newValue;
   else delete root.dataset.theme;
   themeChanged();
+});
+
+/* ---------- Project slideshows ----------
+   Hover or keyboard focus plays a card's slides; leaving returns to the cover.
+   Touch screens can't hover, so there the card in the middle of the screen plays. */
+
+const SLIDE_MS = 1400;
+const touchOnly = matchMedia('(hover: none)');
+
+for (const card of $$('.project')) {
+  const box = $('.shots', card);
+  const slides = [...box.children];
+  const dots = document.createElement('div');
+  dots.className = 'shot-dots';
+  dots.append(...slides.map(() => document.createElement('i')));
+  box.append(dots);
+  let at = 0, timer = 0;
+
+  const show = (i) => {
+    at = i;
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    slides[0].classList.toggle('off', i !== 0);
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  };
+  const broken = (s) => s.tagName === 'IMG' && s.complete && !s.naturalWidth;
+  const next = () => { // skips any screenshot whose file is missing
+    let i = at;
+    do i = (i + 1) % slides.length; while (i !== at && broken(slides[i]));
+    show(i);
+    timer = setTimeout(next, SLIDE_MS);
+  };
+  const play = () => {
+    if (timer || slides.length < 2 || reducedMotion.matches) return;
+    card.classList.add('playing');
+    timer = setTimeout(next, 400); // first change comes quickly, so hovering feels responsive
+  };
+  const stop = () => {
+    clearTimeout(timer);
+    timer = 0;
+    card.classList.remove('playing');
+    show(0);
+  };
+  show(0);
+
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') play(); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') stop(); });
+  card.addEventListener('focus', () => { if (card.matches(':focus-visible')) play(); });
+  card.addEventListener('blur', stop);
+  new IntersectionObserver(([e]) => {
+    if (touchOnly.matches) e.isIntersecting ? play() : stop();
+  }, { rootMargin: '-46% 0px -46% 0px' }).observe(card);
+}
+
+/* ---------- Contact form ---------- */
+
+const contactForm = $('#contact-form');
+const contactStatus = $('.touch-status', contactForm);
+const contactButton = $('button', contactForm);
+
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault(); // the browser has already checked the required fields
+  const say = (text, bad = false) => {
+    contactStatus.textContent = text;
+    contactStatus.classList.toggle('bad', bad);
+  };
+  contactButton.disabled = true;
+  contactButton.textContent = 'Sending...';
+  say('');
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+    });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || !result.ok) throw new Error(result.error);
+    contactForm.reset();
+    say(result.confirmed
+      ? "Message sent. I've emailed you a confirmation."
+      : "Message sent, but I couldn't email you a confirmation. Please check the address you gave.");
+  } catch (error) { // what they typed stays in the form
+    const reason = error instanceof TypeError || !error.message ? 'Your message could not be sent.' : error.message;
+    say(`${reason} You can also email me at ${link('email')}.`, true);
+  } finally {
+    contactButton.disabled = false;
+    contactButton.textContent = 'Send Message';
+  }
 });
 
 /* ---------- Terminal ---------- */
@@ -216,6 +323,7 @@ input.addEventListener('keydown', (e) => {
 
 /* ---------- Start ---------- */
 
+$('#year').textContent = new Date().getFullYear();
 print('Hello. Type help to see what this can do.');
 themeChanged();
 
