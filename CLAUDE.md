@@ -12,7 +12,7 @@ Pixel-art portfolio for a software engineer.
 - API keys live in environment variables (see .env.example). Never put them in the code or in git.
 
 ## Design
-- Section headings all use Pixelify Sans, body text uses JetBrains Mono. Exception: the About Me intro (framed picture left, text right) uses plain Inter with a thin border and a solid offset shadow on the picture. Technologies are a row of colour logos, no cards; each name is a pixel tooltip (`.tip`) on hover or focus. Project cards use the thin border and offset shadow too: two columns, 16:10 screenshots, and a slideshow on hover (one slide per child of `.shots`). The Journey timeline uses Inter text beside a vertical line with a circle per entry; the newest circle is filled.
+- Section headings all use Pixelify Sans, body text uses JetBrains Mono. Exception: the About Me intro (framed picture left, text right) uses plain Inter with a thin border and a solid offset shadow on the picture. Technologies are a row of colour logos, no cards; each name is a pixel tooltip (`.tip`) on hover or focus. Project cards use the thin border and offset shadow too: two columns, 16:10 screenshots, and a slideshow on hover (one slide per child of `.shots`, images in images/projects/); the card and "Try it out" open the live demo, and "View code" opens GitHub. The Journey timeline uses Inter text beside a vertical line with a circle per entry; the newest circle is filled. Awards are an `.award` line with a pixel trophy and modules are small tags (`.modules`).
 - Colours are CSS variables at the top of style.css, using light-dark(). Use them instead of new hard-coded colours.
 - The theme follows the browser by default. The sun/moon button overrides it.
 - The village image is only the hero background. The hero plus the top bar fills one screen; sections below use the plain `--bg` colour.
@@ -22,5 +22,5 @@ Pixel-art portfolio for a software engineer.
 
 ## Rules
 - Never invent projects, jobs or skills. Ask me instead.
-- Text marked `EDIT ME` or tagged "sample" is placeholder content, not fact.
+- Text marked `EDIT ME` is placeholder content, not fact.
 - Explain changes in simple terms.
