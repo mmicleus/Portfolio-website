@@ -12,9 +12,9 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
 
-function setTheme(theme) { // 'light' | 'dark' | 'system'
+function setTheme(theme) { // 'light' | 'dark'
   const system = systemDark.matches ? 'dark' : 'light';
-  const follow = theme === 'system' || theme === system;
+  const follow = theme === system;
   if (follow) delete root.dataset.theme;
   else root.dataset.theme = theme;
   try {
@@ -115,119 +115,63 @@ for (const card of $$('.project')) {
   }, { rootMargin: '-46% 0px -46% 0px' }).observe(card);
 }
 
-/* ---------- Contact form ---------- */
+/* ---------- Screenshot viewer (project pages) ----------
+   Small screenshots link to their image file. Here they open over the page instead.
+   On phones they're already full width, so the link opens the file, which can be zoomed. */
 
-const contactForm = $('#contact-form');
-const contactStatus = $('.touch-status', contactForm);
-const contactButton = $('button', contactForm);
+const shotLinks = $$('.case-pair a');
 
-contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault(); // the browser has already checked the required fields
-  const say = (text, bad = false) => {
-    contactStatus.textContent = text;
-    contactStatus.classList.toggle('bad', bad);
-  };
-  contactButton.disabled = true;
-  contactButton.textContent = 'Sending...';
-  say('');
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+if (shotLinks.length) {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-label', 'Screenshot');
+  viewer.innerHTML = '<img alt=""><div class="viewer-bar"><p></p><button type="button">Close</button></div>';
+  document.body.append(viewer);
+  viewer.addEventListener('click', () => viewer.close()); // anywhere closes it; so does Escape
+
+  for (const link of shotLinks) {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || innerWidth <= 700) return;
+      e.preventDefault();
+      const small = $('img', link), big = $('img', viewer);
+      big.src = link.href;
+      big.alt = small.alt;
+      big.width = small.getAttribute('width');
+      big.height = small.getAttribute('height');
+      $('p', viewer).textContent = $('figcaption', link.parentElement).textContent;
+      viewer.showModal();
     });
-    const result = await res.json().catch(() => ({}));
-    if (!res.ok || !result.ok) throw new Error(result.error);
-    contactForm.reset();
-    say(result.confirmed
-      ? "Message sent. I've emailed you a confirmation."
-      : "Message sent, but I couldn't email you a confirmation. Please check the address you gave.");
-  } catch (error) { // what they typed stays in the form
-    const reason = error instanceof TypeError || !error.message ? 'Your message could not be sent.' : error.message;
-    say(`${reason} You can also email me at ${link('email')}.`, true);
-  } finally {
-    contactButton.disabled = false;
-    contactButton.textContent = 'Send Message';
   }
-});
-
-/* ---------- Terminal ---------- */
-
-const term = $('#terminal');
-const out = $('.term-out', term);
-const input = $('#cmd');
-const past = [];
-let pastAt = 0;
-
-const link = (id) => $('#link-' + id).href.replace('mailto:', '');
-const goTo = (id) => { $('#' + id).scrollIntoView(); return `Scrolling to ${id}.`; };
-
-const COMMANDS = {
-  help: () => [
-    'projects   list projects',
-    'about      jump to about me',
-    'skills     list technologies',
-    'history    jump to my timeline',
-    'email      show my email address',
-    'github     show my GitHub',
-    'linkedin   show my LinkedIn',
-    'theme      theme light | dark | system',
-    'clear      empty the screen',
-    '',
-    'There is also a cat.',
-  ].join('\n'),
-  projects: () => $$('.project h3').map((h) => '- ' + h.firstChild.textContent.trim()).join('\n'),
-  skills: () => $$('.tech li').map((el) => el.textContent.trim()).join(', '),
-  about: () => goTo('about'),
-  history: () => goTo('timeline'),
-  email: () => link('email'),
-  github: () => link('github'),
-  linkedin: () => link('linkedin'),
-  theme: (arg) => {
-    if (!['light', 'dark', 'system'].includes(arg))
-      return `Theme is ${isDark() ? 'dark' : 'light'}. Try: theme light, theme dark or theme system`;
-    setTheme(arg);
-    return `Theme set to ${arg}.`;
-  },
-  cat: () => ' /\\_/\\\n( o.o )  meow\n > ^ <',
-  ls: () => 'about  projects  contact',
-  whoami: () => 'visitor',
-  sudo: () => 'Nice try.',
-};
-
-function print(text, typed = false) {
-  const div = document.createElement('div');
-  if (typed) {
-    const b = document.createElement('b');
-    b.textContent = 'visitor:~$ ';
-    div.className = 'in';
-    div.append(b, text);
-  } else div.textContent = text;
-  out.append(div);
-  out.scrollTop = out.scrollHeight;
 }
 
-$('form', term).addEventListener('submit', (e) => {
-  e.preventDefault();
-  const text = input.value.trim() || 'help';
-  input.value = '';
-  past.push(text);
-  pastAt = past.length;
-  const [name, arg] = text.toLowerCase().split(/\s+/);
-  if (name === 'clear') { out.textContent = ''; return; }
-  print(text, true);
-  print(Object.hasOwn(COMMANDS, name) ? COMMANDS[name](arg) : `${name}: command not found. Type help for a list.`);
-});
-input.addEventListener('keydown', (e) => {
-  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
-  e.preventDefault();
-  pastAt = Math.max(0, Math.min(past.length, pastAt + (e.key === 'ArrowUp' ? -1 : 1)));
-  input.value = past[pastAt] ?? '';
-});
+/* ---------- Demo videos (project pages) ----------
+   Each plays by itself while it's in the middle of the screen, and pauses when scrolled away.
+   Browsers only allow that without sound, so it starts muted. Nothing downloads before then. */
+
+for (const video of $$('.case-shot video')) {
+  let autoplay = true; // false once the visitor pauses it, so scrolling back doesn't restart it
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!autoplay || reducedMotion.matches) return;
+      autoplay = false;
+      if (!started && video.paused) video.muted = true; // later on, keep the visitor's sound choice
+      started = true;
+      video.play().catch(() => {}); // blocked by the browser: the play button still works
+    } else if (!video.paused && !video.ended) {
+      autoplay = true;
+      video.pause();
+    }
+  }, { rootMargin: '-40% 0px -40% 0px' }).observe(video);
+
+  // Before the video has loaded, Chrome ignores clicks on the picture itself
+  video.addEventListener('click', () => {
+    if (video.readyState === 0) video.play().catch(() => {}); // the player shows its own error
+  });
+}
 
 /* ---------- Start ---------- */
 
 $('#year').textContent = new Date().getFullYear();
-print('Hello. Type help to see what this can do.');
 themeChanged();
 

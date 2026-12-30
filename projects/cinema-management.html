@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinema Management System | Marian Micleusanu</title>
+  <meta name="description" content="A full-stack web app for a chain of cinemas: seat booking for moviegoers and an admin area for staff, built with C#, Blazor and ASP.NET Core.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cinema Management System | Marian Micleusanu">
+  <meta property="og:description" content="A full-stack web app for a chain of cinemas: seat booking for moviegoers and an admin area for staff, built with C#, Blazor and ASP.NET Core.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2310162e' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffc64d' d='M1 2h1v1H1zM2 3h1v1H2zM1 4h1v1H1zM4 5h3v1H4z'/%3E%3C/svg%3E">
+  <!-- Applies a saved theme before first paint. With nothing saved, the browser's setting is used. -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="bar-name" href="../index.html#top">Marian Micleusanu</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About me</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#technologies">Technologies</a>
+    </nav>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+      <canvas width="11" height="11" aria-hidden="true"></canvas>
+    </button>
+  </header>
+
+  <main id="main" class="case wrap">
+    <header class="case-head">
+      <a class="case-back" href="../index.html#projects"><span aria-hidden="true">&lt;-</span> All projects</a>
+      <h1>Cinema Management System</h1>
+      <p class="case-lede">A full-stack web app for running Cinemax, a fictional chain of cinemas. Moviegoers book tickets by selecting a branch, movie, showtime and one or more seats, and staff manage the movies, branches, screens and timetable.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://cinema-ms.ashybay-cbe5e038.uksouth.azurecontainerapps.io">Try it out</a>
+        <a class="btn" href="https://github.com/mmicleus/Cinemax">View code</a>
+      </div>
+      <dl class="case-facts">
+        <div><dt>Role</dt><dd>Designed and built on my own</dd></div>
+        <div><dt>Type</dt><dd>Personal project, full-stack web app</dd></div>
+        <div><dt>Built with</dt><dd>C#, Blazor WebAssembly, ASP.NET Core, SQL Server</dd></div>
+        <div><dt>Hosting</dt><dd>Docker on Azure Container Apps, with Azure SQL</dd></div>
+      </dl>
+    </header>
+
+    <figure class="case-shot">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="../images/projects/cinema-management/1.webp" aria-label="Demo video of the Cinema Management System: booking seats as a customer, then managing branches, movies and sessions as an admin.">
+        <source src="../videos/cinema-management.mp4" type="video/mp4">
+        <a href="../videos/cinema-management.mp4">Watch the demo video</a>
+      </video>
+      <figcaption>Demo video, 4:40. It starts muted, so turn the sound on in the player.</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="chapter-label">Overview</p>
+      <div class="chapter-text">
+        <h2>One app for moviegoers and staff</h2>
+        <p>Moviegoers want to find a film and book a seat quickly. Staff need to keep a whole chain of cinemas up to date. Cinemax serves both from one app, with separate pages for each.</p>
+        <p>The live demo has Quick Login buttons, so you can try it as a customer or as an admin without registering. No payment is ever taken.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <p class="chapter-label">For moviegoers</p>
+      <div class="chapter-text">
+        <h2>Book a seat in a few clicks </h2>
+        <ul>
+          <li><b>Find a film.</b> Browse what's showing, or open a branch to see its movies and session times.</li>
+          <li><b>Pick seats.</b> Each session has a seat map with three classes of seat, and the total updates as you choose.</li>
+          <li><b>Check out.</b> Book as a guest or sign in, then get a confirmation by email.</li>
+          <li><b>Come back to it.</b> Signed-in customers can see every booking, with their seats highlighted on the map.</li>
+        </ul>
+      </div>
+    </section>
+
+    <figure class="case-shot">
+      <img src="../images/projects/cinema-management/5.webp" width="1000" height="669" alt="Seat map with four seats selected in green, and the number of seats and total price beside it." loading="lazy">
+      <figcaption>Choosing seats on the interactive map.</figcaption>
+    </figure>
+
+    <figure class="case-shot">
+      <img src="../images/projects/cinema-management/14.webp" width="1000" height="736" alt="Two past bookings, each with a film picture, the amount paid and a seat map with the booked seats in green." loading="lazy">
+      <figcaption>My bookings: each booked seat is highlighted on the map.</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="chapter-label">For staff</p>
+      <div class="chapter-text">
+        <h2>Movies, branches and sessions all in one place</h2>
+        <ul>
+          <li><b>Movies.</b> Search The Movie Database (TMDB) and add a film with its poster and details to the cinema's own database</li>
+          <li><b>Branches and screens.</b> Create a branch, then add screens (venues) with their own seat layout.</li>
+          <li><b>Sessions.</b> Search, add, edit and delete screenings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <figure class="case-shot">
+      <img src="../images/projects/cinema-management/10.webp" width="1000" height="458" alt="Admin dashboard with cards for branches, movies and sessions, and for adding each of them." loading="lazy">
+      <figcaption>The admin dashboard.</figcaption>
+    </figure>
+
+    <figure class="case-shot">
+      <img src="../images/projects/cinema-management/13.webp" width="1000" height="757" alt="Grid of films in the database, each with a picture, release date, duration, genres and a delete button." loading="lazy">
+      <figcaption>Movies in the database.</figcaption>
+    </figure>
+
+    <section class="chapter">
+      <p class="chapter-label">Scheduling</p>
+      <div class="chapter-text">
+        <h2>A timetable that plans itself</h2>
+        <p>The app keeps 14 days of screenings planned for every venue, and adds a new day each midnight. If it was offline at midnight, it fills in the missing days when it starts again.</p>
+        <p>Every screening follows the same rules, including ones added or edited by hand:</p>
+        <ul>
+          <li>It starts between 11:00 and 22:30.</li>
+          <li>It can't overlap another screening on the same screen.</li>
+          <li>There are at least 20 minutes between screenings for cleaning.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <p class="chapter-label">How it's built</p>
+      <div class="chapter-text">
+        <h2>One language, front to back</h2>
+        <ul>
+          <li><b>Client:</b> Blazor WebAssembly runs the interface in the browser, so pages respond without full reloads.</li>
+          <li><b>Server:</b>  ASP.NET Core Web API for handling requests, ASP.NET Core Identity and JWT for authorization and authentication, and Entity Framework Core for database operations.</li>
+          <li><b>Shared:</b> client and server use the same data classes, so they always agree on the shape of the data.</li>
+          <li><b>Database:</b> SQL Server in production and a SQLite file for local development, so it runs locally without installing a database.</li>
+          <li><b>Deployment:</b> one Docker container.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="case-next" aria-label="Next project">
+      <p class="chapter-label">Next project</p>
+      <div class="project">
+        <div class="shots" aria-hidden="true"><img src="../images/projects/bike-rental/1.webp" alt="" loading="lazy"></div>
+        <div class="project-info">
+          <h3><a class="project-link" href="bike-rental.html">Bike Rental Website</a></h3>
+          <p class="project-desc">A bike rental website with accounts, a cart and live price updates, built with Angular, TypeScript and Firebase.</p>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <footer>
+    <ul class="footer-links">
+      <li><a href="https://github.com/mmicleus" aria-label="GitHub"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></svg><span class="tip">GitHub</span></a></li>
+      <li><a href="https://www.linkedin.com/in/marian-micleusanu" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><span class="tip">LinkedIn</span></a></li>
+      <li><a href="mailto:miclemarian5@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6.5L2 7"/></svg><span class="tip">Email</span></a></li>
+    </ul>
+    <p>&copy; <span id="year">2026</span> Marian Micleusanu. All rights reserved.</p>
+  </footer>
+</body>
+</html>
