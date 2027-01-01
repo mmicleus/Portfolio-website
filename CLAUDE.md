@@ -20,7 +20,7 @@ Pixel-art portfolio for a software engineer.
 
 ## Design
 - Space between sections comes from `--section` (112px on phones to 160px on desktop). Keep gaps inside a section smaller than that.
-- Section order: hero, About Me (short intro), Projects, Technologies, My Journey, footer. Keep About Me short so employers reach the projects early.
+- Section order: hero, About Me (short intro), Projects, Technologies, My Journey, footer. Keep About Me short so employers reach the projects early: one paragraph shows, and the rest opens with the "Read my story" button (`.story`, a `<details>`).
 - Section headings all use Pixelify Sans, body text uses JetBrains Mono. Exception: the About Me intro (framed picture left, text right) uses plain Inter with a thin border and a solid offset shadow on the picture. Technologies are a row of colour logos, no cards; each name is a pixel tooltip (`.tip`) on hover or focus. The hero and footer icons use the same tooltip. Project cards use the thin border and offset shadow too: two columns, 16:10 screenshots, and a slideshow on hover (one slide per child of `.shots`, images in images/projects/); the card opens the project's page, "Try it out" opens the live demo and "View code" opens GitHub. The Journey timeline uses Inter text beside a vertical line with a circle per entry; the newest circle is filled. Awards are an `.award` line with a pixel trophy and modules are small tags (`.modules`).
 - Colours are CSS variables at the top of style.css, using light-dark(). Use them instead of new hard-coded colours.
 - The top bar sits 12px from the top of the page and scrolls away with it (not sticky), up to 1240px wide, with a fill matching the page (`--bg`: cream, dark navy in dark mode), a 3px outline and stepped pixel corners.

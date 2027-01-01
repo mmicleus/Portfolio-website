@@ -191,10 +191,16 @@ h1 {
 .project-actions a { position: relative; z-index: 1; padding-block: 10px 4px; font-size: .875rem; font-weight: 600; }
 
 /* About me */
-.about-top { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: center; }
+.about-top { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
 .about-top h2 { font: 600 var(--heading)/1.2 var(--display); margin-bottom: 16px; }
-.lead { font: 500 1.375rem/1.5 var(--sans); letter-spacing: -.01em; margin-bottom: 20px; }
-.intro { font: 400 1.0625rem/1.75 var(--sans); color: var(--muted); }
+.intro { font: 400 1.25rem/1.7 var(--sans); color: var(--muted); }
+.story { margin-top: 28px; }
+.story summary { display: inline-block; cursor: pointer; }
+.story summary::-webkit-details-marker { display: none; }
+.story summary svg { margin-left: 8px; }
+.story[open] summary svg { rotate: 180deg; }
+.story h3 { margin: 36px 0 10px; font: 600 1.75rem/1.2 var(--display); font-variant-ligatures: none; }
+.story .intro + .intro { margin-top: 16px; }
 .portrait {
   --edge: light-dark(#000000, #6d7fbd);
   display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
@@ -341,6 +347,7 @@ footer p { max-width: none; }
   .hero { padding-block: 96px; }
   .hero-text p { font-size: 1.125rem; }
   .about-top { grid-template-columns: 1fr; gap: 32px; }
+  .intro { font-size: 1.125rem; }
   .bar { width: calc(100% - 16px); padding-inline: 4px; gap: 0; }
   .bar nav { gap: clamp(6px, 10vw - 27px, 24px); }
   .bar nav a { font-size: clamp(.8125rem, 5.6vw - 6.75px, 1.0625rem); }
